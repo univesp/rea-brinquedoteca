@@ -1,0 +1,1098 @@
+html, body {
+  height: 100%;
+  user-select: none;
+}
+
+body {
+  background-color: #fcf3e9;
+}
+
+main {
+  height: 100%;
+  width: 100%;
+}
+
+#tela-principal {
+  height: 100%;
+  width: 100%;
+  cursor: grab;
+  overflow: auto;
+  /* Hide scrollbar for IE, Edge and Firefox */
+  -ms-overflow-style: none;
+  /* IE and Edge */
+  scrollbar-width: none;
+  /* Firefox */
+}
+
+#tela-principal::-webkit-scrollbar {
+  display: none;
+}
+
+/* ///////////////////////////////////////////////////////////////////////////// */
+/* INFORMAÇÕES (MODAL) */
+/* ///////////////////////////////////////////////////////////////////////////// */
+.brinq-info {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  left: 0;
+  top: 0;
+  overflow: auto;
+  z-index: 700;
+  transition: 1s;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.4);
+  font-family: 'Open Sans', sans-serif;
+}
+.brinq-info.dispensada {
+  top: -150%;
+}
+.info-wrapper {
+  width: 100%;
+  min-height: 100%;
+  background-color: #fcf3e9;
+  background-image: url('../assets/info_bg.svg');
+  background-size: auto 35%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+/* Botão fechar info */
+/* .fechar-container {
+  width: 700px;
+  max-width: 100%;
+  padding: 15px;
+  text-align: right;
+  z-index: 2;
+} */
+.btn-fechar-info {
+  padding: .7rem 1.5rem;
+  font-weight: 700;
+  font-family: 'Open Sans', sans-serif;
+  color: #fff;
+  background-color: #fb5b58;
+  margin: 0;
+  font-size: 1rem;
+  border-radius: 15px;
+  border: none;
+  cursor: pointer;
+  transition: .2s;
+  position: sticky;
+  top: 15px;
+  z-index: 2;
+  margin: 15px 0 15px 15px;
+  display: block;
+  float: right;
+}
+.btn-fechar-info:hover {
+  background-color: #de423f;
+}
+
+.btn-fechar-info:focus {
+  box-shadow: 0 0 0 3px #9c0705;
+  outline: none;
+}
+
+/* Conteúdo info */
+.info-content {
+  width: 700px;
+  max-width: 100%;
+  padding: 0 15px 15px;
+  background-color: #fcf3e9;
+  text-align: center;
+}
+.info-content h3 {
+  font-family: 'Ruda', sans-serif;
+  font-size: 2rem;
+  font-weight: 900;
+  margin-top: 3.5rem;
+  margin-bottom: 1.5rem;
+  color: #fb5b58;
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1.1;
+}
+
+.info-content h3::before, .info-content h3::after{
+  content:" – ";
+}
+
+/* Logo info */
+.info-logo {
+  background-color: #fcf3e9;
+  width: 180px;
+  max-width: calc(100% - 90px);
+  margin: 0 auto 0 -15px;
+}
+.info-titulo-container {
+  position: relative;
+  width: 220px;
+  max-width: calc(100% - 130px);
+  margin: 20px auto 0 0;
+}
+.info-titulo-container img {
+  width: 100%;
+  image-rendering: -webkit-optimize-contrast;
+}
+.info-titulo-container h2 {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  z-index: -1;
+  font-size: 1rem;
+  font-weight: 400;
+}
+.compartilhamento {
+  margin: 50px auto 30px;
+  text-align: center;
+}
+.compartilhamento span {
+  font-family: 'Ruda', sans-serif;
+  font-size: 1.2rem;
+  font-weight: 900;
+  color: #fb5b58;
+  text-transform: uppercase;
+}
+/* Tutorial */
+.passo-navegacao {
+  margin: 2rem 0 3rem;
+}
+.passo-navegacao img {
+  max-width: 100%;
+  margin-bottom: 1rem;
+}
+
+/* Créditos */
+#brinq-creditos {
+  width: 27em;
+  max-width: 100%;
+  margin: 0 auto;
+}
+#brinq-creditos>div {
+  /* display: flex; */
+}
+#brinq-creditos h6 {
+  font-weight: 700;
+  text-transform: uppercase;
+  line-height: 1.3;
+}
+#brinq-creditos p {
+  line-height: 1.3;
+}
+#brinq-creditos .funcao {
+  margin-bottom: 0;
+  font-weight: 700;
+  font-size: .9rem;
+}
+
+
+/* ///////////////////////////////////////////////////////////////////////////// */
+/* BRINQUEDOTECA */
+/* ///////////////////////////////////////////////////////////////////////////// */
+
+
+/* HEADER */
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 600;
+  height: 22%;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.header::before{
+  content: '';
+  flex: 1
+}
+.header.objeto-selecionado {
+  z-index: 10;
+}
+/* Título */
+.titulo {
+  position: relative;
+  height: 100%;
+  top: 0;
+  flex: 1;
+  cursor: pointer;
+}
+.titulo img {
+  height: 100%;
+  width: auto;
+}
+/* Compartilhamento e creditos */
+.opcoes {
+  flex: 1;
+}
+.opcoes>div {
+  margin: 2vh 30px;
+  display: flex;
+  justify-content: flex-end;
+}
+.opcoes button, .opcoes .nav-link {
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  border: 2px solid white;
+  background-color: #5ae0c699;
+  color: white;
+  font-family: "Times New Roman", serif;
+  font-weight: 700;
+  font-style: italic;
+  font-size: 2rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 5px;
+  cursor: pointer;
+}
+.opcoes button.abre-info {
+  padding: 0;
+}
+.opcoes button:hover, .opcoes .nav-link:hover {
+  background-color: #42c8b399;
+}
+.opcoes .nav-link[aria-expanded="true"] {
+    background-color: white;
+    color: #42c8b3;
+}
+.opcoes .dropdown-toggle::after {
+  display: none;
+}
+.opcoes .dropdown-menu {
+  min-width: 0;
+  background-color: transparent;
+  border: none;
+}
+.opcoes .jssocials-share {
+  display: block;
+  margin: 0.5em 0 0;
+}
+
+.jssocials-share {
+  margin: 0.5em 1em 0.3em 0;
+}
+.jssocials-share-link {
+    border-radius: 50%;
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.jssocials-share-link:hover {
+  text-decoration: none;
+  box-shadow: 0 0 0 2px white;
+}
+.brinq-info .jssocials-share-link:hover {
+  box-shadow: 0 0 0 2px #fb5b58;
+}
+i.fab.fa-whatsapp.jssocials-share-logo {
+    transform: translateY(-1px);
+}
+
+
+
+
+.cenario-wrapper, .clone-cenario-wrapper {
+  display: inline-block;
+  height: 100%;
+  position: relative;
+  /* background-image: url('../assets/fundo_brinquedoteca_ref.png');
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat; */
+}
+
+
+
+
+
+/* .clone-cenario-wrapper {
+  z-index: -1;
+} */
+/* BACKGROUND */
+.fundo {
+  display: inline-block;
+  height: 100%;
+}
+
+.fundo img {
+  height: 100%;
+  width: auto;
+  pointer-events: none;
+}
+
+/* CLICÁVEIS */
+.clicaveis, .clone-clicaveis {
+  position: absolute;
+  top: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.clicavel, .clone-clicavel {
+  position: absolute;
+  transition: .3s;
+  pointer-events: none;
+  /* z-index: 10; */
+}
+
+/* Objetos do fundo */
+.clicavel.primeiro-plano {
+  z-index: 10;
+}
+
+/* objetos que ficam a frente de outros objetos */
+.clicavel.topo {
+  z-index: 150;
+}
+
+.clicavel.selecionado {
+  transform: scale(1.03);
+  z-index: 100 !important;
+  pointer-events: auto;
+}
+
+.click-area {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: transparent;
+}
+
+.click-on:hover {
+  transform: scale(1.03);
+  cursor: pointer;
+  /* filter: drop-shadow(0 3px 6px rgba(0,0,0,0.16)) drop-shadow(0 3px 6px rgba(0,0,0,0.23));   */
+}
+
+/* .selecionado:hover {
+  transform: scale(1.03);
+} */
+.clicavel .click-area {
+  pointer-events: auto;
+}
+
+.selecionado .balao {
+  opacity: 1;
+}
+
+/* .clicavel::after{
+  content: url('../assets/sombra.png');
+
+} */
+.clicavel.organizacao, .clone-clicavel.organizacao {
+  display: block;
+  height: 39%;
+  bottom: 2.2%;
+  left: 2.7%;
+}
+
+.clicavel.saude, .clone-clicavel.saude {
+  display: block;
+  height: 36.4%;
+  bottom: 35.2%;
+  left: 14.5%;
+}
+
+.clicavel.fazdeconta, .clone-clicavel.fazdeconta {
+  display: block;
+  height: 44%;
+  bottom: 4.2%;
+  left: 26.8%;
+}
+
+.clicavel.musica, .clone-clicavel.musica {
+  display: block;
+  height: 29%;
+  bottom: 32.2%;
+  left: 45.5%;
+}
+
+.clicavel.jogos, .clone-clicavel.jogos {
+  display: block;
+  height: 32.15%;
+  bottom: 2.2%;
+  right: 26.95%;
+}
+
+.clicavel.historias, .clone-clicavel.historias {
+  display: block;
+  height: 33.1%;
+  bottom: 31.5%;
+  right: 12.7%;
+}
+
+.clicavel.criatividade, .clone-clicavel.criatividade {
+  display: block;
+  height: 40.2%;
+  bottom: 5.3%;
+  right: 2.35%;
+}
+
+/* CLIPPING PATHS */
+/* Gerados em https://bennettfeely.com/clippy/ */
+.organizacao .click-area {
+  clip-path: polygon(1% 19%, 0% 32%, 0% 50%, 2% 94%, 28% 100%, 71% 100%, 100% 86%, 100% 57%, 64% 53%, 64% 18%, 40% 17%, 38% 0%, 18% 0%);
+}
+
+.saude .click-area {
+  /* clip-path: polygon(6% 100%, 0% 68%, 0% 0%, 100% 0%, 100% 100%); */
+}
+
+.fazdeconta .click-area {
+  clip-path: polygon(100% 100%, 100% 35%, 63% 35%, 64% 20%, 45% 0%, 20% 0%, 0% 15%, 0% 62%, 5% 100%);
+}
+
+.musica .click-area {}
+
+.jogos .click-area {
+  clip-path: polygon(0 91%, 58% 91%, 67% 100%, 82% 100%, 87% 93%, 100% 83%, 100% 0%, 79% 0, 42% 7%, 32% 22%, 24% 25%, 21% 0, 0 0);
+}
+
+.historias .click-area {
+  clip-path: polygon(100% 100%, 100% 47%, 46% 43%, 47% 0%, 0% 0%, 0 100%);
+}
+
+.criatividade .click-area {
+  clip-path: polygon(0% 100%, 100% 100%, 100% 0%, 60% 0%, 59% 52%, 44% 53%, 38% 35%, 26% 34%, 25% 45%, 0 51%);
+}
+
+.clicavel .objeto, .clone-clicavel .objeto {
+  position: relative;
+  height: 100%;
+  width: 100%;
+  /* border: 1px solid red; */
+}
+
+/* .objeto>img {
+  transition: all 0.3s cubic-bezier(.25,.8,.25,1);
+} */
+.objeto img {
+  position: relative;
+  height: 100%;
+  width: auto;
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* SOMBRAS */
+.sombra {
+  position: absolute;
+  width: 100%;
+  height: 50%;
+  bottom: 0;
+  background-image: url("../assets/sombra.png");
+  background-repeat: no-repeat;
+  background-size: contain;
+  background-position: bottom;
+}
+
+.organizacao .sombra {
+  background-image: url("../assets/sombra.png"), url("../assets/sombra.png");
+  background-position: center 85%, 38% 101%;
+  background-size: 100% 29%, 20% 11.9%;
+}
+
+.saude .sombra {
+  background-size: 76% 21%;
+  background-position: right bottom;
+  bottom: -4%;
+  right: -7%;
+}
+
+.fazdeconta .sombra {
+  background-size: 100% 30%;
+  bottom: -6.5%;
+  right: 0%;
+  width: 96%;
+}
+
+.musica .sombra {
+  background-size: 100% 30%;
+  bottom: -6%;
+  right: -1%;
+  width: 102%;
+}
+
+.jogos .sombra {
+  background-image: url("../assets/sombra.png"), url("../assets/sombra.png");
+  background-position: center 70%, 77% 100%;
+  background-size: 97% 35%, 18% 19%;
+  bottom: -2%;
+}
+
+.historias .sombra {
+  background-size: 99% 25%;
+  background-position: left bottom;
+  bottom: -4%;
+  right: 0;
+}
+
+.criatividade .sombra {
+  background-image: url("../assets/sombra.png"), url("../assets/sombra.png");
+  background-position: left 100%, right 90%;
+  background-size: 54% 26%, 44% 29%;
+  bottom: -5%;
+  width: 102%;
+  left: -1%;
+}
+
+/* BALÕES */
+.balao {
+  position: absolute;
+  height: 30%;
+  top: 0;
+  opacity: 0;
+  z-index: 20;
+  transition: .3s;
+}
+
+.balao img:first-child {
+  display: block;
+}
+
+.balao img:last-child {
+  display: none;
+}
+
+.organizacao .balao {
+  height: 40%;
+  top: 3%;
+  right: -25%;
+}
+
+.saude .balao {
+  height: 40%;
+  top: -6%;
+  right: -52%;
+}
+
+.fazdeconta .balao {
+  height: 34%;
+  top: -10%;
+  left: 48%;
+}
+
+.musica .balao {
+  height: 51%;
+  top: -40%;
+  left: 83%;
+}
+
+.jogos .balao {
+  height: 46%;
+  top: -43%;
+  left: 56%;
+}
+
+.historias .balao {
+  height: 45%;
+  top: -9%;
+  left: 63%;
+}
+
+.criatividade .balao {
+  height: 37%;
+  top: -2%;
+  left: 9%;
+}
+
+/* OVERLAY */
+.overlay-selecao {
+  position: absolute;
+  background-color: #3f8880;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  opacity: 0;
+  transition: opacity .3s;
+}
+
+.overlay-selecao.selecionado {
+  display: block;
+  opacity: .5;
+  z-index: 50;
+}
+
+.click-off .overlay-primeiroplano {
+  opacity: 0.5;
+  z-index: 50;
+}
+
+.overlay-primeiroplano {
+  position: absolute;
+  top: 0;
+  left: 0;
+  background-color: #3f8880;
+  opacity: 0;
+  width: 100%;
+  height: 100%;
+  -webkit-mask-size: 100%;
+  mask-size: 100%;
+  z-index: -1;
+  transition: opacity .3s;
+}
+
+.jogos .overlay-primeiroplano {
+  -webkit-mask-image: url("../assets/cat_jogos.png");
+  mask-image: url("../assets/cat_jogos.png");
+}
+
+.fazdeconta .overlay-primeiroplano {
+  -webkit-mask-image: url("../assets/cat_fazdeconta.png");
+  mask-image: url("../assets/cat_fazdeconta.png");
+}
+
+.topo {
+  z-index: 150;
+}
+
+/* NAVEGAÇÃO */
+.navegacao {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.navegacao button {
+  display: none;
+  position: absolute;
+  width: 50px;
+  height: 50px;
+  z-index: 500;
+  background-position: center;
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-color: transparent;
+  border: none;
+  cursor: pointer;
+}
+
+.navegacao button.visivel {
+  display: block;
+}
+
+.navegacao .btn-voltar {
+  background-image: url("../assets/btn_back.svg");
+  width: 13vmin;
+  height: 12vmin;
+  min-width: 45px;
+  min-height: 45px;
+  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.4));
+  top: 6%;
+  left: 4%;
+}
+
+.navegacao .btn-ok {
+  background-image: url("../assets/btn_ok.svg");
+  width: 12vmin;
+  height: 12vmin;
+  min-width: 45px;
+  min-height: 45px;
+  background-color: #3fcc76;
+  background-size: 70%;
+  border-radius: 50%;
+  box-shadow: 0 0 6px rgba(0, 0, 0, 0.4);
+  right: 5%;
+  top: 8%;
+  border: 4px solid white;
+}
+
+.navegacao .btn-scroll {
+  background-image: url("../assets/btn_nav.svg");
+  width: 9vmin;
+  height: 17vmin;
+  max-height: 140px;
+  min-width: 45px;
+  min-height: 60px;
+  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.4));
+  top: 50%;
+  padding-top: -50%;
+  opacity: .8;
+}
+
+.navegacao .scroll-esq {
+  /* transform: translateY(-50%); */
+  left: 2vw;
+}
+
+.navegacao .scroll-dir {
+  /* transform: rotate(180deg) translateY(50%); */
+  transform: rotate(180deg);
+  right: 2vw;
+  ;
+}
+
+/* SEGUNDA TELA */
+.secao {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+/* .secao::before, */
+.secao::after {
+  content: "";
+  /* background-color: white; */
+  background-color: #fcf3e9;
+  opacity: 0.8;
+  width: 100%;
+  height: 100%;
+  position: fixed;
+  top: 0;
+  left: 0;
+}
+
+.secao.expandido {
+  display: block;
+  z-index: 200;
+}
+
+.secao-content {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: auto;
+}
+
+.secao-faixa {
+  position: relative;
+  z-index: 1;
+  width: 80%;
+  height: 18vh;
+  background-image: url('../assets/faixa.png');
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  margin: 1vw auto;
+  z-index: 50;
+}
+
+h2.secao-titulo {
+  position: relative;
+  top: 8%;
+  text-indent: -9999px;
+  width: 73%;
+  height: 76%;
+  left: 50%;
+  transform: translateX(-50%);
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+.secao-resumo {
+  position: relative;
+  z-index: 5;
+  /* background-color: #fff; */
+  margin: 0 auto 2vh;
+  text-align: center;
+  font-size: 2.5vh;
+  color: #1869ac;
+  /* width: 700px; */
+  font-family: 'Ruda', sans-serif;
+  font-weight: 800;
+}
+.secao-resumo h3 {
+  font-family: 'Ruda', sans-serif;
+  font-size: 3.5vh;
+  font-weight: 900;
+  margin-bottom: .5em;
+}
+.secao-resumo p {
+  margin-bottom: 0;
+  line-height: 1.25;
+}
+
+/* Títulos de cada categoria */
+.organizacao .secao-titulo {
+  background-image: url('../assets/faixa_organizacao.png');
+}
+
+.saude .secao-titulo {
+  background-image: url('../assets/faixa_saude.png');
+}
+
+.fazdeconta .secao-titulo {
+  background-image: url('../assets/faixa_fazdeconta.png');
+}
+
+.musica .secao-titulo {
+  background-image: url('../assets/faixa_musica.png');
+}
+
+.jogos .secao-titulo {
+  background-image: url('../assets/faixa_jogos.png');
+}
+
+.historias .secao-titulo {
+  background-image: url('../assets/faixa_historias.png');
+}
+
+.criatividade .secao-titulo {
+  background-image: url('../assets/faixa_criatividade.png');
+}
+
+.secao-itens {
+  display: none;
+  position: relative;
+  z-index: 1;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+    /* overflow: auto; */
+  /* padding: 0 15%; */
+  align-content: center;
+  flex-grow: 1;
+  flex-shrink: 0;
+  margin: 15px auto;
+  width: 90vh;
+  max-width: 100%;
+}
+
+.secao-itens.expandido {
+  display: flex;
+}
+
+.secao-itens.tres-col {
+  width: 150vh;
+}
+
+.item-rea {
+  /* width: 50%; */
+  /* height: 50%; */
+  pointer-events: none;
+  position: relative;
+  margin: 0 10px;
+}
+
+.item-rea:hover img {
+  transform: rotate(-2deg);
+}
+
+.item-rea a {
+  pointer-events: auto;
+  position: absolute;
+  width: calc(100% - 8vh);
+  height: calc(100% - 8vh);
+  left: 4vh;
+  top: 4vh;
+}
+
+.item-rea img {
+  height: 30vh;
+  /* transition: .2s; */
+}
+
+
+.clone-cenario-wrapper {
+  transform: scale(1.8);
+  filter: blur(5px);
+  position: fixed;
+}
+
+/* Posição do cenário de cada categoria */
+.secao.organizacao .clone-cenario-wrapper {
+  transform-origin: 3% 97%;
+  /* left: -4%;
+  bottom: -5%; */
+}
+
+.secao.saude .clone-cenario-wrapper {
+  transform-origin: 15% 60%;
+  /* left: -8%;
+  bottom: -50%; */
+}
+
+.secao.fazdeconta .clone-cenario-wrapper {
+  transform-origin: 50% 90%;
+  /* left: -87%;
+  bottom: -10%; */
+}
+
+.secao.musica .clone-cenario-wrapper {
+  transform-origin: 45% 68%;
+  /* left: -161%;
+  bottom: -51%; */
+}
+
+.secao.jogos .clone-cenario-wrapper {
+  transform-origin: 27% 97%;
+  /* left: -177%;
+  bottom: -16%; */
+}
+
+.secao.historias .clone-cenario-wrapper {
+  transform-origin: 88% 68%;
+  /* left: -237%;
+  bottom: -43%; */
+}
+
+.secao.criatividade .clone-cenario-wrapper {
+  transform-origin: 97% 95%;
+  /* left: -260%;
+  bottom: -14%; */
+}
+
+@media (orientation: portrait) {
+  .header {
+    height: auto;
+    flex-direction: column;
+  }
+  .header::before{
+    display: none;
+  }
+  .titulo {
+    top: 0;
+    margin-top: -2%;
+    text-align: center;
+    /* width: 600px;
+    max-width: 90vw;
+    height: auto;
+    top: 0;
+    transform: translate(-50%, -25%); */
+  }
+  .titulo img {
+    width: 600px;
+    height: auto;
+    max-width: 90vw;
+  }
+  .opcoes>div {
+    margin: 5px;
+    flex-direction: column;
+    align-items: flex-end;
+  }
+
+
+  /* Balões */
+  .balao {
+    right: unset !important;
+    left: 50% !important;
+    transform: translateX(-50%);
+    max-height: 35vw;
+  }
+
+  .objeto .balao img {
+    /* width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%; */
+  }
+
+  .balao img:first-child {
+    display: none;
+  }
+
+  .balao img:last-child {
+    display: block;
+  }
+
+  .organizacao .balao {
+    top: -35%;
+    height: 32%;
+  }
+
+  .saude .balao {
+    top: -35%;
+    height: 34%;
+  }
+
+  .fazdeconta .balao {
+    top: -33%;
+    height: 28%;
+  }
+
+  .musica .balao {
+    top: -54%;
+    height: 44%;
+  }
+
+  .jogos .balao {
+    height: 39%;
+    top: -39%;
+  }
+
+  .historias .balao {
+    top: -43%;
+    height: 38%;
+  }
+
+  .criatividade .balao {
+    top: -33%;
+    height: 31%;
+  }
+
+
+
+/* Cantinho */
+/* Título cantinhos */
+.secao-faixa {
+  width: 500px;
+  height: 150px;
+  margin: 50px auto 0;
+  max-width: 95%;
+  max-height: 27vw;
+  z-index: 50;
+}
+.navegacao .btn-voltar {
+  top: 2%;
+}
+.secao-itens.expandido {
+  margin-top: -50px;
+  /* border: 1px solid red; */
+  flex-grow: 1;
+  align-items: flex-start;
+align-content: flex-start;
+  padding: 60px 15px 50px;
+  overflow: auto;
+}
+.secao-content {
+  display: flex;
+  flex-direction: column;
+}
+.item-rea {
+  height: auto;
+  width: 320px;
+  max-width: 80vw;
+}
+.item-rea img {
+  height: auto;
+  width: 100%;
+}
+
+}
+
+/* .clone-cenario-wrapper.expandido {
+  z-index: 200;
+  transform-origin: left bottom;
+  transform: scale(2) translateY(2%);
+} */
+
+@media (max-width: 767.98px) {
+  .item-rea.so-desktop {
+    display: none;
+  }
+}
+@media (min-width: 768px) {
+  .opcoes .jssocials-share-whatsapp, .jssocials-share-whatsapp {
+    display: none
+  }
+}

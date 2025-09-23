@@ -1,0 +1,63 @@
+/* LOAD SCREEN */
+html {
+  background-color: #fcf3e9;
+}
+
+body.loading {
+  opacity: 0;
+  overflow: hidden;
+}
+
+#loadScreen {
+  position: fixed;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  background-color: #fcf3e9;
+  flex-direction: column;
+  padding-bottom: 20px;
+}
+#loadBar {
+  background-color: #f9b9b9;
+  width: 500px;
+  max-width: 50vw;
+  height: 20px;
+  max-height: 3vmin;
+  margin-top: 7vh;
+  margin-bottom: 10vh;
+}
+@media (max-width: 450px) {
+  #loadBar {
+    max-width: 80vw;
+  }
+}
+#loadBarCarregada {
+  height: 100%;
+  width: 0%;
+  background-color: #fb5c59;
+}
+.loadBackgroundImgs {
+  position: absolute;
+  top: -999999px;
+  left: -999999px;
+  z-index: -1;
+}
+#loadLogoBrinquedoteca {
+  background: url('https://apps.univesp.br/brinquedoteca/_common/assets/brinquedoteca-logo.svg') no-repeat center bottom / contain;
+  width: 75%;
+  height: 100px;
+  max-height: 20vh;
+}
+#loadLogoUnivesp {
+  background: url('https://apps.univesp.br/common/colorida-positiva.svg') no-repeat center bottom / contain;
+  width: 60%;
+  height: 150px;
+  position: absolute;
+  bottom: 1vh;
+  max-height: 30vh;
+}

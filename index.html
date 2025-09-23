@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta property="og:image" content="_home/assets/fb-share.png">
+  <meta name="author" content="Univesp">
+
+  <meta name="description" property="og:description"
+  content="Conheça a Brinquedoteca da Univesp">
+
+  <title>Univesp | Brinquedoteca</title>
+
+  <link rel="shortcut icon" href="https://apps.univesp.br/common/favicon.ico" type="image/x-icon"/>
+
+  <!-- Arquivos Bootstrap -->
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.2.1/css/bootstrap.min.css" integrity="sha384-GJzZqFGwb1QTTN6wy59ffF1BuGJpLSa9DkKMp0DgiMDm4iYMj70gZWKYbI706tWS" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://code.jquery.com/ui/1.12.1/themes/smoothness/jquery-ui.css">
+
+  <!-- Ícones por Font Awesome -->
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.6.3/css/all.css" integrity="sha384-UHRtZLI+pbxtHCWp1t77Bi1L4ZtiqrqD80Kn4Z8NTSRyMA2Fd33n5dQ8lWUE00s/" crossorigin="anonymous">
+  <!-- Ícones por Material Icons -->
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+
+
+  <!-- Tipografia institucional por Google Fonts -->
+  <!-- <link href="https://fonts.googleapis.com/css?family=Barlow:300,400,700|Open+Sans:400,400i,600,700,700i" rel="stylesheet"> -->
+  <link rel="preconnect" href="https://fonts.gstatic.com">
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,400;0,600;0,700;1,400&family=Ruda:wght@800;900&display=swap" rel="stylesheet">
+
+  <!-- Compartilhamento por jsSocials -->
+  <link type="text/css" rel="stylesheet" href="https://cdn.jsdelivr.net/jquery.jssocials/1.4.0/jssocials.css" />
+  <link type="text/css" rel="stylesheet" href="https://cdn.jsdelivr.net/jquery.jssocials/1.4.0/jssocials-theme-flat.css " />
+
+  <!-- Animate CSS. Descomente se for utilizar. Caso contrário, remova. -->
+  <link rel="stylesheet" href="https://apps.univesp.br/common/animate.css">
+
+
+  <!-- Custom CSS -->
+  <!-- <link rel="stylesheet" href="https://apps.univesp.br/common/rea-geral-2.1.css"> -->
+  <!-- <link rel="stylesheet" href="../common/rea-geral-2.1.css">   -->
+  <link rel="stylesheet" href="_home/stylesheets/nav_footer.css">
+
+  <!-- <link rel="stylesheet" href="https://apps.univesp.br/brinquedoteca/_common/stylesheets/brinquedoteca_geral_1.0.css"> -->
+  <!-- <link rel="stylesheet" href="https://apps.univesp.br/brinquedoteca/_common/stylesheets/brinquedoteca_html_1.0.css"> -->
+  <!-- <link rel="stylesheet" href="_common/stylesheets/brinquedoteca_geral_1.0.css"> -->
+  <link rel="stylesheet" href="_common/stylesheets/brinquedoteca_html_1.0.css">
+
+  <link rel="stylesheet" href="_home/stylesheets/main.css">
+
+</head>
+
+
+<!-- Utilizar classe loading quando houver tela de loading -->
+<body class="loading">
+
+  <!-- Carrega as imagens do loading  -->
+  <div class="loadBackgroundImgs">
+    <img src="https://apps.univesp.br/brinquedoteca/_common/assets/brinquedoteca-logo.svg" alt="" />
+    <img src="https://apps.univesp.br/common/colorida-positiva.svg" alt=""  />
+  </div>
+
+  <!-- Carrega as imagens utilizadas como background image -->
+  <div class="loadBackgroundImgs">
+    <img src="_home/assets/info_bg.svg" alt=""  />
+    <img src="_home/assets/sombra.png" alt=""  />
+    <img src="_home/assets/faixa.png" alt=""  />
+    <img src="_home/assets/btn_back.svg" alt=""  />
+    <img src="_home/assets/btn_ok.svg" alt=""  />
+    <img src="_home/assets/btn_nav.svg" alt=""  />
+    <img src="_home/assets/faixa_organizacao.png" alt=""  />
+    <img src="_home/assets/faixa_saude.png" alt=""  />
+    <img src="_home/assets/faixa_fazdeconta.png" alt=""  />
+    <img src="_home/assets/faixa_musica.png" alt=""  />
+    <img src="_home/assets/faixa_jogos.png" alt=""  />
+    <img src="_home/assets/faixa_historias.png" alt=""  />
+    <img src="_home/assets/faixa_criatividade.png" alt=""  />
+  </div>
+
+  <!-- Utilizar essa DIV caso o REA não se adapte a todos os tamanhos de tela -->
+  <!-- <div class="esconder-tela-pequena"> -->
+
+  <!-- Menu -->
+  <!-- <nav>
+    <div class="container">
+
+      Logo
+      <div class="logo">
+        <a class="pularNavegacao" href="#conteudoPrincipal">Pular para Conteúdo Principal</a>
+        <a href="https://univesp.br/" target="_blank">
+          <img src="https://apps.univesp.br/common/colorida-positiva.svg" alt="Link para site institucional. Logotipo da universidade formado pela palavra Univesp, sendo a letra V estilizada.">
+
+          outras opções de img src: colorida-negativa.svg, traco-positiva.svg, traco-negativa.svg
+        </a>
+      </div>
+
+      Compartilhamento
+      <ul class="nav justify-content-end">
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" data-toggle="dropdown" href="#" role="button" aria-haspopup="true" aria-expanded="false">
+            <i class="material-icons" aria-label="Opções de Compartilhamento">share</i>
+          </a>
+          <div class="dropdown-menu dropdown-menu-right">
+            <div class="sharing"></div>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </nav> -->
+
+  <!-- Conteúdo -->
+  <main id="tela">
+
+    <!-- NAVEGAÇÃO -->
+    <div class="navegacao">
+      <button type="button" class="btn-voltar"></button>
+      <button type="button" class="btn-scroll scroll-esq visivel" id="scroll-esq"></button>
+      <button type="button" class="btn-scroll scroll-dir visivel" id="scroll-dir"></button>
+      <button type="button" class="btn-ok"></button>
+    </div>
+
+    <div id="tela-principal">
+
+      <!-- info -->
+      <section>
+        <div class="brinq-info dispensada">
+          <div class="info-wrapper">
+            <div class="info-content">
+              <button type="button" class="btn-fechar-info">Voltar</button>
+
+              <div class="info-titulo-container">
+                <img src="https://apps.univesp.br/brinquedoteca/_common/assets/brinquedoteca-logo.svg" />
+                <h2>Brinquedoteca Univesp</h2>
+              </div>
+
+                <!-- Tutorial -->
+                <section>
+                  <!-- Tutorial desktop -->
+                  <div class="d-none d-sm-block">
+                    <h3>Como navegar</h3>
+                    <div class="passo-navegacao">
+                      <img src="_home/assets/tutorial/tutorial-desktop-1.png" alt=""/>
+                      <p>
+                        Arraste a tela ou utilize os botões laterais para <strong>explorar o espaço</strong> da Brinquedoteca.
+                      </p>
+                    </div>
+                    <div class="passo-navegacao">
+                      <img src="_home/assets/tutorial/tutorial-desktop-2.png" alt=""/>
+                      <p>
+                        Cada objeto do cenário é uma seção da Brinquedoteca.<br />
+                        Clique sobre um <strong>objeto</strong> para ver o <strong>tema</strong> da seção.<br />
+                        Clique novamente para acessar as <strong>atividades</strong> desse tema.
+                      </p>
+                    </div>
+                    <div class="passo-navegacao">
+                      <img src="_home/assets/tutorial/tutorial-desktop-3.png" alt=""/>
+                      <p>
+                        Se quiser escolher outro tema, clique fora do objeto ou sobre o botão de seta para voltar à sala da Brinquedoteca.
+                      </p>
+                    </div>
+                  </div>
+                  <!-- Tutorial mobile -->
+                  <div class="d-sm-none">
+                    <h3>Como navegar</h3>
+                    <div class="passo-navegacao">
+                      <img src="_home/assets/tutorial/tutorial-mobile-1.png" alt=""/>
+                      <p>
+                        Arraste a tela para <strong>explorar o espaço</strong> da Brinquedoteca.
+                      </p>
+                    </div>
+                    <div class="passo-navegacao">
+                      <img src="_home/assets/tutorial/tutorial-mobile-2.png" alt=""/>
+                      <p>
+                        Cada objeto do cenário é uma seção da Brinquedoteca.<br />
+                        Toque sobre um <strong>objeto</strong> para ver o <strong>tema</strong> da seção.
+                        Toque novamente para acessar as <strong>atividades</strong> desse tema.
+                      </p>
+                    </div>
+                    <div class="passo-navegacao">
+                      <img src="_home/assets/tutorial/tutorial-mobile-3.png" alt=""/>
+                      <p>
+                        Se quiser escolher outro tema, toque fora do objeto ou sobre o botão de seta para voltar à sala da Brinquedoteca.
+                      </p>
+                    </div>
+                  </div>
+                </section>
+                <!-- Créditos -->
+                <section>
+                  <div id="brinq-creditos">
+                    <h3>Créditos</h3>
+
+                    <div>
+                      <h6 style="margin-bottom: 0">Governo do Estado de São Paulo</h6>
+                      <p>Secretaria de Desenvolvimento Econômico</p>
+                    </div>
+
+                    <h6>UNIVERSIDADE VIRTUAL DO ESTADO DE SÃO PAULO – UNIVESP</h6>
+                    <div>
+                      <p class="funcao">
+                        Presidente
+                      </p>
+                      <p>
+                        Rodolfo Jardim de Azevedo
+                      </p>
+                    </div>
+                    <div>
+                      <p class="funcao">
+                        Diretora Acadêmica
+                      </p>
+                      <p>
+                        Simone Telles Martins Ramos
+                      </p>
+                    </div>
+                    <div>
+                      <p class="funcao">
+                        Coordenação de Desenvolvimento e Produção de Material Didático
+                      </p>
+                      <p>
+                        Cristian Degasperi Guilhen
+                      </p>
+                    </div>
+
+                    <h6>Equipe</h6>
+                    <div>
+                      <p class="funcao">
+                        Docentes responsáveis
+                      </p>
+                      <p>
+                        Mônica Cristina Garbin e Roberta Flaborea Favaro
+                      </p>
+                    </div>
+
+                    <div>
+                      <p class="funcao">
+                        Roteirização e Design Instrucional
+                      </p>
+                      <p>
+                        Cida Azevedo, Édison Trombeta e Nádia Pirillo
+                      </p>
+                    </div>
+
+                    <div>
+                      <p class="funcao">
+                        Ilustração
+                      </p>
+                      <p>
+                        Celso Lourenço, Francesco Micieli, Henrique Inhauser Caldas, Leonardo Kina e Rony Dantas
+                      </p>
+                    </div>
+
+                    <div>
+                      <p class="funcao">
+                        Design gráfico e interfaces
+                      </p>
+                      <p>
+                        Henrique Inhauser Caldas, Leonardo Kina, Natasha Higa, Pedro Belem, Rony Dantas e William Kimura
+                      </p>
+                    </div>
+
+                    <div>
+                      <p class="funcao">
+                        Desenvolvimento Front-end
+                      </p>
+                      <p>
+                        Alberto Ortiz Mendes, Ariel Damatto, Celso de Oliveira, Gabriel Souza e William Kimura
+                      </p>
+                    </div>
+
+                    <div>
+                      <p class="funcao">
+                        Desenvolvimento Unity
+                      </p>
+                      <p>
+                        Máira Sayuri Iida
+                      </p>
+                    </div>
+
+                  </div>
+                </section>
+
+                <!-- <button type="button" class="btn-prof">Acesso de professor</button> -->
+                <div class="compartilhamento">
+                  <span>Compartilhe:</span> <div class="sharing"></div>
+                </div>
+
+                <div class="compartilhamento">
+                  <span>GitHub: </span> <div class="git"></div>
+                  <div><a href="https://github.com/univesp/rea-brinquedoteca" target="_blank" aria-label="GitHub" style="white-space:nowrap;">GitHub <i class="fab fa-github"></i></a></div>
+                </div>
+
+            </div>
+
+          </div>
+
+
+
+        </div>
+      </section>
+
+      <!-- TÍTULO -->
+      <div class="header">
+        <div class="titulo abre-info">
+          <!-- <div class="titulo"> -->
+          <img src="_home/assets/title_brinquedoteca.png" draggable="false"/>
+        </div>
+        <div class="opcoes">
+          <div>
+            <button class="abre-info">i</button>
+            <ul class="nav">
+              <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle" data-toggle="dropdown" href="#" role="button" aria-haspopup="true" aria-expanded="false">
+                  <i class="material-icons" aria-label="Opções de Compartilhamento">share</i>
+                </a>
+                <div class="dropdown-menu">
+                  <div class="sharing" id="share-buttons"></div>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+
+
+      <div class="cenario-wrapper" id="cenario-wrapper">
+        <div class="overlay-selecao">
+        </div>
+        <!-- ELEMENTOS CLICÁVEIS -->
+        <div class="clicaveis">
+          <div class="clicavel organizacao primeiro-plano click-on" data-categoria="organizacao">
+            <div class="click-area"></div>
+            <div class="objeto">
+              <img src="_home/assets/cat_organizacao.png"/>
+              <div class="sombra"></div>
+              <div class="balao">
+                <img src="_home/assets/balao_organizacao.png"/>
+                <img src="_home/assets/balao_organizacao_mob.png"/>
+              </div>
+            </div>
+          </div>
+          <div class="clicavel saude click-on" data-categoria="saude" data-primeiroplano="fazdeconta">
+            <div class="click-area"></div>
+            <div class="objeto">
+              <img src="_home/assets/cat_saude.png"/>
+              <div class="sombra"></div>
+              <div class="balao">
+                <img src="_home/assets/balao_saude.png"/>
+                <img src="_home/assets/balao_saude_mob.png"/>
+              </div>
+            </div>
+          </div>
+          <div class="clicavel fazdeconta topo click-on" data-categoria="fazdeconta">
+            <div class="overlay-primeiroplano"></div>
+            <div class="click-area"></div>
+            <div class="objeto">
+              <img src="_home/assets/cat_fazdeconta.png"/>
+              <div class="sombra"></div>
+              <div class="balao">
+                <img src="_home/assets/balao_fazdeconta.png"/>
+                <img src="_home/assets/balao_fazdeconta_mob.png"/>
+              </div>
+            </div>
+          </div>
+          <div class="clicavel musica click-on" data-categoria="musica" data-primeiroplano="jogos" id="piano">
+            <div class="click-area"></div>
+            <div class="objeto">
+              <img src="_home/assets/cat_musica.png"/>
+              <div class="sombra"></div>
+              <div class="balao">
+                <img src="_home/assets/balao_musica.png"/>
+                <img src="_home/assets/balao_musica_mob.png"/>
+              </div>
+            </div>
+          </div>
+          <div class="clicavel jogos topo click-on" data-categoria="jogos">
+            <div class="overlay-primeiroplano"></div>
+            <div class="click-area"></div>
+            <div class="objeto">
+              <img src="_home/assets/cat_jogos.png"/>
+              <div class="sombra"></div>
+              <div class="balao">
+                <img src="_home/assets/balao_jogos.png"/>
+                <img src="_home/assets/balao_jogos_mob.png"/>
+              </div>
+            </div>
+          </div>
+          <div class="clicavel historias click-on" data-categoria="historias">
+            <div class="click-area"></div>
+            <div class="objeto">
+              <img src="_home/assets/cat_historias.png"/>
+              <div class="sombra"></div>
+              <div class="balao">
+                <img src="_home/assets/balao_historias.png"/>
+                <img src="_home/assets/balao_historias_mob.png"/>
+              </div>
+            </div>
+          </div>
+          <div class="clicavel criatividade primeiro-plano click-on" data-categoria="criatividade">
+            <div class="click-area"></div>
+            <div class="objeto">
+              <img src="_home/assets/cat_criatividade.png"/>
+              <div class="sombra"></div>
+              <div class="balao">
+                <img src="_home/assets/balao_criatividade.png"/>
+                <img src="_home/assets/balao_criatividade_mob.png"/>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- BACKGROUND -->
+        <div class="fundo">
+          <!-- <img src="_home/assets/fundo_brinquedoteca_ref_balao.png"/> -->
+          <!-- <img src="_home/assets/fundo_brinquedoteca_ref.png"/> -->
+          <img src="_home/assets/fundo_brinquedoteca.png"/>
+        </div>
+      </div>
+    </div>
+
+
+    <div class="secao">
+      <div class='secao-content'>
+        <div class='secao-faixa'>
+          <h2 class="secao-titulo"></h2>
+        </div>
+        <!-- ORGANIZACAO -->
+        <div class="secao-itens organizacao">
+          <div class="item-rea">
+            <a href="https://apps.univesp.br/brinquedoteca/organizacao/listinha-de-mercado/" target="_blank"></a>
+            <img src="_home/assets/organizacao/thumb_listinha-de-mercado.png" />
+          </div>
+          <div class="item-rea">
+            <a href="https://apps.univesp.br/brinquedoteca/organizacao/joga-fora-no-lixo/" target="_blank"></a>
+            <img src="_home/assets/organizacao/thumb_joga-fora-no-lixo.png" />
+          </div>
+          <div class="item-rea">
+            <a href="https://apps.univesp.br/brinquedoteca/organizacao/sem-bagunca/" target="_blank"></a>
+            <img src="_home/assets/organizacao/thumb_sem-bagunca.png" />
+          </div>
+          <div class="item-rea">
+            <a href="https://apps.univesp.br/brinquedoteca/organizacao/ir-ao-mercado/" target="_blank"></a>
+            <img src="_home/assets/organizacao/thumb_ir-ao-mercado.png" />
+          </div>
+          <div class="item-rea">
+            <a href="https://apps.univesp.br/brinquedoteca/organizacao/pic-e-pese/" target="_blank"></a>
+            <img src="_home/assets/organizacao/thumb_pic&pese.png" />
+          </div>
+        </div>
+        <!-- SAÚDE -->
+        <div class="secao-itens saude">
+          <div class="secao-resumo">
+            <h3>Brincar e cuidar do corpo e da mente</h3>
+          </div>
+          <div class="item-rea">
+            <a href="https://apps.univesp.br/brinquedoteca/saude/meu-corpo-minhas-regras/" target="_blank"></a>
+            <img src="_home/assets/saude/thumb_meu-corpo-minhas-regras.png" />
+            <!-- <div class="item-resumo">
+              Autoconhecimento, respeito e limites
+            </div> -->
+          </div>
+          <div class="item-rea">
+            <a href="https://apps.univesp.br/brinquedoteca/saude/o-que-voce-come/" target="_blank"></a>
+            <img src="_home/assets/saude/thumb_voce-sabe-o-que-voce-come.png" />
+            <!-- <div class="item-resumo">
+              Alimentação saudável é comida de verdade!
+            </div> -->
+          </div>
+          <div class="item-rea">
+            <a href="https://apps.univesp.br/brinquedoteca/saude/respira-estica-e-relaxa/" target="_blank"></a>
+            <img src="_home/assets/saude/thumb_respira-estica-e-relaxa.png" />
+            <!-- <div class="item-resumo">
+              Aqui tem aula de yoga. Namastê!
+            </div> -->
+          </div>
+        </div>
+        <!-- FAZ DE CONTA -->
+        <div class="secao-itens fazdeconta tres-col">
+          <div class="secao-resumo">
+            <h3>Como é bom inventar histórias!</h3>
+            <p>Aqui, você vai encontrar materiais para tornar suas brincadeiras ainda mais divertidas! :D</p>
+            <p>Selecione a opção desejada e veja os modelos para fazer em casa ou imprimir, personalizar e brincar. ;)</p>
+          </div>
+          <div class="item-rea">
+            <a href="https://apps.univesp.br/brinquedoteca/faz-de-conta/casas-de-papel/" target="_blank"></a>
+            <img src="_home/assets/fazdeconta/thumb_casas-de-papel.png" />
+          </div>
+          <div class="item-rea">
+            <a href="https://apps.univesp.br/brinquedoteca/faz-de-conta/fantoches/" target="_blank"></a>
+            <img src="_home/assets/fazdeconta/thumb_fantoches.png" />
+          </div>
+          <div class="item-rea">
+            <a href="https://apps.univesp.br/brinquedoteca/faz-de-conta/bonecos-para-vestir/" target="_blank"></a>
+            <img src="_home/assets/fazdeconta/thumb_bonecos-para-vestir.png" />
+          </div>
+          <div class="item-rea">
+            <a href="https://apps.univesp.br/brinquedoteca/faz-de-conta/mascaras/" target="_blank"></a>
+            <img src="_home/assets/fazdeconta/thumb_mascaras.png" />
+          </div>
+          <div class="item-rea">
+            <a href="https://apps.univesp.br/brinquedoteca/faz-de-conta/fantasias/" target="_blank"></a>
+            <img src="_home/assets/fazdeconta/thumb_fantasias.png" />
+          </div>
+          <div class="item-rea so-desktop">
+            <a href="https://apps.univesp.br/brinquedoteca/faz-de-conta/customizar-fotos/" target="_blank"></a>
+            <img src="_home/assets/fazdeconta/thumb_customizar-fotos.png" />
+          </div>
+        </div>
+        <!-- MUSICA -->
+        <div class="secao-itens musica">
+          <div class="item-rea">
+            <a href="https://apps.univesp.br/brinquedoteca/musica/ouvir/" target="_blank"></a>
+            <img src="_home/assets/musica/thumb_ouvir.png" />
+          </div>
+          <div class="item-rea">
+            <a href="https://apps.univesp.br/brinquedoteca/musica/tocar/" target="_blank"></a>
+            <img src="_home/assets/musica/thumb_tocar.png" />
+          </div>
+          <div class="item-rea">
+            <a href="https://apps.univesp.br/brinquedoteca/musica/caca-ao-som/" target="_blank"></a>
+            <img src="_home/assets/musica/thumb_caca_ao_som.png" />
+          </div>
+        </div>
+        <!-- JOGOS -->
+        <div class="secao-itens jogos" style="width: auto;">
+          <div class="item-rea">
+            <a href="https://apps.univesp.br/brinquedoteca/jogos/jogar-online/" target="_blank"></a>
+            <img src="_home/assets/jogos/thumb_jogar-online.png" />
+          </div>
+          <div class="item-rea">
+            <a href="https://apps.univesp.br/brinquedoteca/jogos/imprimir-e-jogar" target="_blank"></a>
+            <img src="_home/assets/jogos/thumb_imprimir-e-jogar.png" />
+          </div>
+          <div class="item-rea">
+            <a href="https://apps.univesp.br/brinquedoteca/jogos/aprender-a-jogar" target="_blank"></a>
+            <img src="_home/assets/jogos/thumb_aprender-a-jogar.png" />
+          </div>
+          <div class="item-rea">
+            <a href="https://apps.univesp.br/brinquedoteca/jogos/nossa-memoria" target="_blank"></a>
+            <img src="_home/assets/jogos/thumb_nossa-memoria.png" />
+          </div>
+          <div class="item-rea">
+            <a href="https://apps.univesp.br/brinquedoteca/jogos/biomas-do-brasil" target="_blank"></a>
+            <img src="_home/assets/jogos/thumb_biomas.png" />
+          </div>
+        </div>
+        <!-- historias -->
+        <div class="secao-itens historias">
+          <div class="item-rea">
+            <a href="https://apps.univesp.br/brinquedoteca/historias/contacao-de-historias/" target="_blank"></a>
+            <img src="_home/assets/historias/thumb_contacao.png" />
+          </div>
+          <div class="item-rea">
+            <a href="https://apps.univesp.br/brinquedoteca/historias/sala-de-leitura/" target="_blank"></a>
+            <img src="_home/assets/historias/thumb_leitura.png" />
+          </div>
+        </div>
+        <!-- CRIATIVIDADE -->
+        <div class="secao-itens criatividade">
+          <div class="item-rea">
+            <a href="https://apps.univesp.br/brinquedoteca/criatividade/dobrar/" target="_blank"></a>
+            <img src="_home/assets/criatividade/thumb_dobrar.png" />
+          </div>
+          <div class="item-rea">
+            <a href="https://apps.univesp.br/brinquedoteca/criatividade/desenhar-e-pintar/" target="_blank"></a>
+            <img src="_home/assets/criatividade/thumb_desenhar-e-pintar.png" />
+          </div>
+          <div class="item-rea">
+            <a href="https://apps.univesp.br/brinquedoteca/criatividade/inventar-e-criar/" target="_blank"></a>
+            <img src="_home/assets/criatividade/thumb_inventar-e-criar.png" />
+          </div>
+          <div class="item-rea">
+            <a href="https://apps.univesp.br/brinquedoteca/criatividade/experimentar/" target="_blank"></a>
+            <img src="_home/assets/criatividade/thumb_experimentar.png" />
+          </div>
+	  <div class="item-rea">
+            <a href="https://apps.univesp.br/brinquedoteca/criatividade/mosaico-geometrico/" target="_blank"></a>
+            <img src="_home/assets/criatividade/thumb_mosaico_geometrico.png" />
+          </div>
+        </div>
+
+
+      </div>
+
+      <div class="clone-cenario-wrapper">
+        <!-- OBJETOS -->
+        <div class="clone-clicaveis">
+          <div class="clone-clicavel organizacao">
+            <div class="objeto">
+              <img src="_home/assets/cat_organizacao.png"/>
+              <div class="sombra"></div>
+            </div>
+          </div>
+          <div class="clone-clicavel saude">
+            <div class="objeto">
+              <img src="_home/assets/cat_saude.png"/>
+              <div class="sombra"></div>
+            </div>
+          </div>
+          <div class="clone-clicavel fazdeconta">
+            <div class="objeto">
+              <img src="_home/assets/cat_fazdeconta.png"/>
+              <div class="sombra"></div>
+            </div>
+          </div>
+          <div class="clone-clicavel musica">
+            <div class="objeto">
+              <img src="_home/assets/cat_musica.png"/>
+              <div class="sombra"></div>
+            </div>
+          </div>
+          <div class="clone-clicavel jogos">
+            <div class="objeto">
+              <img src="_home/assets/cat_jogos.png"/>
+              <div class="sombra"></div>
+            </div>
+          </div>
+          <div class="clone-clicavel historias">
+            <div class="objeto">
+              <img src="_home/assets/cat_historias.png"/>
+              <div class="sombra"></div>
+            </div>
+          </div>
+          <div class="clone-clicavel criatividade">
+            <div class="objeto">
+              <img src="_home/assets/cat_criatividade.png"/>
+              <div class="sombra"></div>
+            </div>
+          </div>
+        </div>
+        <!-- BACKGROUND -->
+        <div class="fundo">
+          <img src="_home/assets/fundo_brinquedoteca.png"/>
+        </div>
+      </div>
+    </div>
+
+
+
+
+  </main>
+
+
+
+  <!-- Fim da div .esconder-tela-pequena
+  Utilizar essa div caso o REA não se adapte a todos os formatos de tela -->
+  <!-- </div> -->
+
+  <!-- //////////////////////////////////////////////////////////
+  AVISO =+960px
+  Utilizar caso o REA possua limitações quanto aos tamanhos de tela
+  Caso contrário, deletar
+  ///////////////////////////////////////////////////////////////-->
+  <!-- <div class= "container d-lg-none text-center">
+    <div class="container">
+      <a href="https://univesp.br/" target="_blank">
+        <img src="https://apps.univesp.br/common/logo-univesp-positivo.svg" alt="Logo da Univesp" height="47px" width="135px" class='img-responsive center-block' style="margin-top:4rem">
+      </a>
+    </div>
+    <img src='https://apps.univesp.br/common/aviso-tela.gif' alt="Computador Animado" height="117px" width="160px" class='img-responsive center-block' style="margin-top:3rem">
+    <div style="margin-top:.5rem">
+      <p>
+        <font style=font-family:"Barlow" color="#3b78d1" 'text-center' size="10rem"><b>OPS!</b></font>
+      </p>
+      <p>
+        <font style=font-family:"Verdana" "text-center" size="3rem">Visualize este recurso em um computador, em janela com largura mínima de 992px.</font>
+      </p>
+    </div>
+  </div> -->
+
+
+  <!-- Arquivos Bootstrap -->
+  <script src="https://code.jquery.com/jquery-3.3.1.min.js" integrity="sha256-FgpCb/KJQlLNfOu91ta32o/NMZxltwRo8QtmkMRdAu8=" crossorigin="anonymous"></script>
+  <script src="https://code.jquery.com/ui/1.12.1/jquery-ui.js"></script>
+  <script src="https://apps.univesp.br/common/jquery-ui-touch-punch.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.6/umd/popper.min.js" integrity="sha384-wHAiFfRlMFy6i5SRaxvfOCifBUQy1xHdJ/yoi7FRNXMRBu5WHdZYu1hA6ZOblgut" crossorigin="anonymous"></script>
+  <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.2.1/js/bootstrap.min.js" integrity="sha384-B0UglyR+jN6CkvvICOB2joaf5I4l3gm9GU6Hc1og6Ls7i6U/mkkaduKaBhlAXv9k" crossorigin="anonymous"></script>
+
+  <!-- jsSocials -->
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/jquery.jssocials/1.4.0/jssocials.min.js"></script>
+  <script>
+    var share = $(".sharing");
+    var page_title = $(document).attr('title');
+    var page_url = window.location.href;
+    share.jsSocials({
+      shares: [
+        {
+          share: "facebook",
+          logo: "fab fa-facebook-f",
+        },
+        {
+          share: "twitter",
+          logo: "fab fa-twitter",
+        },
+        {
+          share: "whatsapp",
+          logo: "fab fa-whatsapp",
+        },
+      ],
+      url: page_url,
+      text: 'Conheça a Brinquedoteca da Univesp.',
+      showLabel: false,
+      showCount: false,
+      shareIn: "popup",
+    });
+  </script>
+
+  <!-- Custom JS -->
+  <script type="text/javascript" src="_common/javascripts/html_loading.js"></script>
+  <script type="text/javascript" src="_home/javascripts/events.js"></script>
+  <!-- <script type="text/javascript" src="https://apps.univesp.br/brinquedoteca/_common/javascripts/html_loading.js"></script> -->
+
+
+
+
+  <!-- Analytics. Remova em caso de reutilização do REA -->
+  <script src="https://apps.univesp.br/common/analytics.js"></script>
+
+</body>
+
+</html>
